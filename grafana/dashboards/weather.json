@@ -1,0 +1,119 @@
+{
+  "uid": "weather",
+  "title": "Погодные риски для складов",
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-7d",
+    "to": "now+3d"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Температура, °C",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "weatherdb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "weatherdb"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AT TIME ZONE 'Europe/Moscow' AS time, city AS metric, temperature AS value FROM weather_hourly WHERE $__timeFilter(measured_at AT TIME ZONE 'Europe/Moscow') ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Осадки, мм",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "weatherdb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "weatherdb"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AT TIME ZONE 'Europe/Moscow' AS time, city AS metric, precipitation AS value FROM weather_hourly WHERE $__timeFilter(measured_at AT TIME ZONE 'Europe/Moscow') ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Ветер, км/ч",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "weatherdb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "weatherdb"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT measured_at AT TIME ZONE 'Europe/Moscow' AS time, city AS metric, wind_speed AS value FROM weather_hourly WHERE $__timeFilter(measured_at AT TIME ZONE 'Europe/Moscow') ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Дни с риском для отгрузки",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "weatherdb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "weatherdb"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT city, day, min_temperature, total_precipitation, max_wind_speed FROM weather_daily WHERE is_risky ORDER BY day DESC, city"
+        }
+      ]
+    }
+  ]
+}

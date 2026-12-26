@@ -1,0 +1,12 @@
+apiVersion: 1
+datasources:
+  - name: WeatherDB
+    uid: weatherdb
+    type: postgres
+    url: postgres:5432
+    user: weather
+    secureJsonData:
+      password: $DB_PASSWORD
+    jsonData:
+      database: weather
+      sslmode: disable
