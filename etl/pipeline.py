@@ -52,7 +52,7 @@ def connect():
 
 
 def run_sql_file(cursor, name: str, params: dict | None = None):
-    cursor.execute((SQL_DIR / name).read_text(encoding="utf-8"), params)
+    cursor.execute((SQL_DIR / name).read_text(encoding="utf-8"), params)    
 
 
 def load(df: pd.DataFrame, connection):
